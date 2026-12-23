@@ -2,7 +2,7 @@
 import pathlib, json
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = "https://vic510.github.io/twcalc/"
+BASE = "https://vic-gx.github.io/twcalc/"
 PACK_FREELANCE = "https://peterleaf8.gumroad.com/l/tw-freelance-pack"
 PACK_SHOP = "https://peterleaf8.gumroad.com/l/tw-shop-listing-pack"
 PACK_LANDLORD = "https://peterleaf8.gumroad.com/l/tw-landlord-pack"

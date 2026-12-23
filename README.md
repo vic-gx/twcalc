@@ -2,7 +2,7 @@
 
 台灣常用的薪資、接案、獎金與租金試算小工具。純靜態網站，所有計算都在瀏覽器裡完成。
 
-網站：https://vic510.github.io/twcalc/
+網站：https://vic-gx.github.io/twcalc/
 
 | 工具 | 路徑 |
 |---|---|
