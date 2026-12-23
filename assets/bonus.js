@@ -2,17 +2,18 @@
 const { fmt } = TW;
 const { $, parse } = UI;
 let last = null;
+const YEAR = TW.currentYear();
 
 function insured() {
   if ($("known").checked) return parse($("ins").value);
   const s = parse($("salary").value);
-  return s ? TW.grade(TW.HEALTH, s) : 0;
+  return s ? TW.grade(TW.TABLES[YEAR].health, s) : 0;
 }
 
 function render() {
   $("ins-f").hidden = !$("known").checked;
   const ins = insured();
-  const r = TW.bonus(ins, parse($("before").value), parse($("bonus").value));
+  const r = TW.bonus(ins, parse($("before").value), parse($("bonus").value), YEAR);
   $("slip-code").textContent = "投保金額 " + fmt(r.insured);
   $("o-bonus").textContent = fmt(r.thisBonus);
   $("o-cap").textContent = fmt(r.cap);

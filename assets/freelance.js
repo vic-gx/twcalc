@@ -1,5 +1,5 @@
 "use strict";
-const state = { mode: "fwd", type: "9A", year: 2026 };
+const state = { mode: "fwd", type: "9A", year: TW.currentYear() };
 const { calc, reverse, trap, fmt, RULES, TYPES } = TW;
 const { $, parse, setPressed } = UI;
 
@@ -58,4 +58,5 @@ $("copy").addEventListener("click", () => {
 });
 
 
+setPressed("year", state.year);
 render();

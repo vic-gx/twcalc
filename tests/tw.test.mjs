@@ -38,4 +38,28 @@ t("dividend credit refund", () => assert.equal(TW.dividend({ perPayment: 15000, 
 t("dividend credit cap, high earner separate", () => { const r = TW.dividend({ perPayment: 300000, times: 4, salary: 6000000 }); assert.equal(r.credit, 80000); assert.equal(r.best, "separate"); });
 t("rent individual", () => { const r = TW.rent(30000); assert.equal(r.tax + r.premium, 0); });
 
+// 勞保局「普通事故及就業保險合計分擔金額表」116 年 1 月 1 日起適用，30 日欄
+const EMP27 = [288,326,351,412,429,450,465,495,520,546,572,600,624,657,687,717,743,767,804,827,866,905,944,993,1042,1092,1142,1191];
+const BOSS27 = [1010,1141,1229,1442,1502,1573,1627,1733,1821,1912,2002,2102,2184,2298,2403,2511,2602,2685,2812,2894,3030,3167,3303,3476,3649,3822,3995,4168];
+t("2027 labor premiums match BLI table", () => {
+  const all = TW.TABLES[2027].pt.concat(TW.TABLES[2027].ft); assert.equal(all.length, 28);
+  all.forEach((g, i) => { const r = TW.payroll(g, { year: 2027, partTime: true }); assert.equal(r.laborIns, g); assert.equal(r.laborEmp, EMP27[i], "emp " + g); assert.equal(r.laborBoss, BOSS27[i], "boss " + g); });
+});
+t("pension grade numbers", () => { assert.equal(TW.TABLES[2026].pension[25], 30300); assert.equal(TW.TABLES[2027].pension[25], 30900); assert.equal(TW.TABLES[2027].pension[23], 28590); assert.equal(TW.TABLES[2027].pension.length, 62); });
+t("2026 pension 28,000", () => assert.equal(TW.payroll(28000, { partTime: true }).pensionWage, 28590));
+t("2027 floors", () => { const r = TW.payroll(30000, { year: 2027 }); assert.equal(r.laborIns, 30900); assert.equal(r.healthIns, 30900); assert.equal(r.pensionWage, 30900); });
+t("2027 health table", () => { const h = TW.TABLES[2027].health; assert.equal(h.length, 57); assert.equal(h[0], 30900); assert.equal(h[1], 31800); });
+t("current year switch", () => { assert.equal(TW.currentYear(new Date(2026, 11, 31)), 2026); assert.equal(TW.currentYear(new Date(2027, 0, 1)), 2027); });
+t("overtime", () => {
+  const r = TW.overtime(36000, { first: 2, next: 2, restDays: 1, restHours: 12, holidays: 1 });   // 時薪 150
+  assert.equal(r.weekday, 900); assert.equal(r.rest, 400 + 1500 + 1600); assert.equal(r.holiday, 1200); assert.equal(r.total, 5600);
+  assert.equal(TW.overtime(40000, { restDays: 1, restHours: 8 }).total, 2111);
+  assert.ok(TW.overtime(30000, { year: 2027 }).belowMin); assert.ok(!TW.overtime(30000).belowMin); assert.ok(TW.overtime(40000, { first: 47 }).over46);
+});
+t("pension self", () => {
+  const r = TW.pensionSelf({ salary: 60000, bonus: 120000, pct: 6 });   // 提繳 60,800；淨額 840,000 − 227,000 − 237,000 = 376,000 × 5%
+  assert.equal(r.base.net, 376000); assert.equal(r.base.tax, 18800); assert.equal(r.cur.annual, 43776); assert.equal(r.cur.saving, 2189);
+  assert.equal(TW.pensionSelf({ salary: 30000, pct: 6 }).cur.saving, 0);
+});
+
 console.log(n, "tests passed");

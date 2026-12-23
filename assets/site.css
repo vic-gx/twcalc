@@ -161,3 +161,5 @@ footer.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);fo
 .next .p{font-family:var(--f-mono);font-size:18px}
 .next .free{font-size:12px;color:var(--muted)}
 .btn[aria-disabled="true"]{background:transparent;color:var(--muted);border-color:var(--line);cursor:default;filter:none}
+
+.money.sm input:first-child { padding-left: 14px; }

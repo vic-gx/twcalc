@@ -1,0 +1,98 @@
+  <header class="hero">
+    <div class="eyebrow">上班族・2027 年基本工資 30,900 元</div>
+    <h1><span class="nw">這個月加班，</span><span class="nw">該領多少加班費？</span></h1>
+    <p class="lede">2027 年 1 月 1 日起，基本工資月薪調為 <b>30,900 元</b>、時薪 <b>205 元</b>。輸入月薪和加班時數，依勞基法算出<b>平日、休息日、國定假日</b>各該領多少。</p>
+  </header>
+
+  <div class="main">
+    <form class="panel" id="form" autocomplete="off">
+      <div class="field">
+        <div class="label" id="year-l">年度</div>
+        <div class="seg" role="group" aria-labelledby="year-l">
+          <button type="button" id="year-2026" data-year="2026" aria-pressed="true">2026</button>
+          <button type="button" id="year-2027" data-year="2027" aria-pressed="false">2027</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="salary">每月薪資</label>
+        <div class="money"><span>NT$</span><input id="salary" inputmode="numeric" value="40,000" aria-describedby="salary-h"></div>
+        <div class="hint" id="salary-h">本薪加上全勤、伙食、職務加給等每月固定領的金額。</div>
+      </div>
+      <div class="field">
+        <label class="label" for="first">平日加班：每天前 2 小時的部分，本月合計幾小時</label>
+        <div class="money sm"><input id="first" inputmode="decimal" value="10" aria-describedby="first-h"></div>
+        <div class="hint" id="first-h">例如加班 5 天、每天 2 小時，填 10。</div>
+      </div>
+      <div class="field">
+        <label class="label" for="next">平日加班：每天第 3～4 小時的部分，本月合計幾小時</label>
+        <div class="money sm"><input id="next" inputmode="decimal" value="0" aria-describedby="next-h"></div>
+        <div class="hint" id="next-h">一天加班超過 2 小時的部分填這裡。</div>
+      </div>
+      <div class="field">
+        <label class="label" for="restDays">休息日（通常是週六）出勤幾天</label>
+        <div class="money sm"><input id="restDays" inputmode="decimal" value="1" aria-describedby="restDays-h"></div>
+        <div class="hint" id="restDays-h">例假日（通常是週日）原則上不能要求出勤，不在這裡計算。</div>
+      </div>
+      <div class="field">
+        <label class="label" for="restHours">休息日每天做幾小時</label>
+        <div class="money sm"><input id="restHours" inputmode="decimal" value="8" aria-describedby="restHours-h"></div>
+        <div class="hint" id="restHours-h">最多 12 小時。每天時數不同時，請分次計算。</div>
+      </div>
+      <div class="field">
+        <label class="label" for="holidays">國定假日出勤幾天</label>
+        <div class="money sm"><input id="holidays" inputmode="decimal" value="0" aria-describedby="holidays-h"></div>
+        <div class="hint" id="holidays-h">每天 8 小時以內，加發一日工資。</div>
+      </div>
+    </form>
+
+    <div class="side">
+      <div class="slip" aria-live="polite">
+        <div class="slip-head"><h2>加班費明細</h2><span class="code" id="slip-code"></span></div>
+        <div class="rows">
+          <div class="row"><span class="k">平日每小時工資</span><span class="v" id="o-hour"></span><span class="why" id="o-hour-why"></span></div>
+          <div class="row"><span class="k">平日加班費</span><span class="v" id="o-week"></span><span class="why" id="o-week-why"></span></div>
+          <div class="row"><span class="k">休息日加班費</span><span class="v" id="o-rest"></span><span class="why" id="o-rest-why"></span></div>
+          <div class="row"><span class="k">國定假日加發</span><span class="v" id="o-hol"></span><span class="why" id="o-hol-why"></span></div>
+        </div>
+        <div class="net"><span class="netl"><span class="stamp" id="stamp" aria-hidden="true">試算</span><span class="k">加班費合計</span></span><span class="v" id="o-net"></span></div>
+      </div>
+      <div class="alert" id="tip" hidden></div>
+      <div class="actions">
+        <button class="btn" type="button" id="copy">複製試算結果</button>
+        <span class="toast" id="toast" role="status"></span>
+      </div>
+      {{CTA}}
+    </div>
+  </div>
+
+  <section class="info">
+    <h2>加班費怎麼算</h2>
+    <p class="swipe" aria-hidden="true">← 表格可左右滑動 →</p>
+    <div class="tbl"><table>
+      <thead><tr><th>情況</th><th>時段</th><th>每小時（或每日）加給</th></tr></thead>
+      <tbody>
+        <tr><td>平日</td><td>前 2 小時</td><td class="n">時薪 × 4/3</td></tr>
+        <tr><td>平日</td><td>第 3～4 小時</td><td class="n">時薪 × 5/3</td></tr>
+        <tr><td>休息日</td><td>前 2 小時</td><td class="n">時薪 × 4/3</td></tr>
+        <tr><td>休息日</td><td>第 3～8 小時</td><td class="n">時薪 × 5/3</td></tr>
+        <tr><td>休息日</td><td>第 9～12 小時</td><td class="n">時薪 × 8/3</td></tr>
+        <tr><td>國定假日</td><td>8 小時以內</td><td class="n">加發一日工資</td></tr>
+      </tbody></table></div>
+    <p class="hint">月薪制的平日每小時工資＝月薪 ÷ 30 ÷ 8。依據勞動基準法第 24 條、第 39 條。</p>
+  </section>
+
+  <section class="info">
+    <h2>2026、2027 年基本工資</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>年度</th><th>月薪</th><th>時薪</th></tr></thead>
+      <tbody><tr><td>2026</td><td class="n">29,500 元</td><td class="n">196 元</td></tr><tr><td>2027（1 月 1 日起）</td><td class="n">30,900 元</td><td class="n">205 元</td></tr></tbody></table></div>
+  </section>
+
+  <section class="info">
+    <h2>常見問題</h2>
+    <div>
+      <details><summary>加班費可以換成補休嗎？</summary><p>可以，但要勞工自己選擇且雇主同意，按加班時數一比一換補休。期限到了沒休完，仍要依原本的加班費標準發給工資。</p></details>
+      <details><summary>一個月最多能加班幾小時？</summary><p>原則上每月 46 小時。經工會或勞資會議同意，可以放寬到單月 54 小時，但每三個月合計不能超過 138 小時。</p></details>
+      <details><summary>薪資調到基本工資，勞健保也會變嗎？</summary><p>會。2027 年起最低一級投保薪資也跟著調為 30,900 元，勞保費率同時調高。可以用<a href="{{UP}}payroll/">勞健保自付額試算</a>看差多少。</p></details>
+    </div>
+  </section>

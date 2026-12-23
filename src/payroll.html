@@ -1,5 +1,5 @@
   <header class="hero">
-    <div class="eyebrow">上班族・2026 年分級表</div>
+    <div class="eyebrow">上班族・2026 / 2027 年分級表</div>
     <h1><span class="nw">月薪四萬，</span><span class="nw">勞健保扣多少？</span></h1>
     <p class="lede">輸入每月薪資，算出<b>勞保</b>、<b>健保</b>、<b>勞退自提</b>各扣多少、實際入帳多少，也看得到公司幫你負擔的部分。</p>
   </header>
@@ -10,6 +10,15 @@
         <label class="label" for="salary">每月薪資</label>
         <div class="money"><span>NT$</span><input id="salary" inputmode="numeric" value="40,000" aria-describedby="salary-h"></div>
         <div class="hint" id="salary-h">本薪加上伙食、全勤、職務加給等每月固定領的金額。年終獎金不算在內。</div>
+      </div>
+
+      <div class="field">
+        <div class="label" id="year-l">年度</div>
+        <div class="seg" role="group" aria-labelledby="year-l">
+          <button type="button" id="year-2026" data-year="2026" aria-pressed="true">2026</button>
+          <button type="button" id="year-2027" data-year="2027" aria-pressed="false">2027</button>
+        </div>
+        <div class="hint" id="year-note" hidden>勞保費率 2027 年起由 12.5% 調為 13%。健保費率不變，投保金額分級表依衛福部 2026 年 12 月預告的草案計算，正式公告若不同會更新。</div>
       </div>
 
       <div class="field">
@@ -34,7 +43,7 @@
         <div class="hint">自提的錢會存進你自己的勞退個人專戶，而且當年度不用繳所得稅。</div>
       </div>
 
-      <label class="check"><input type="checkbox" id="pt"> <span>我是部分工時（每月薪資低於基本工資）<br><span class="hint">勞保可用較低級距投保；健保仍以 29,500 元起算。</span></span></label>
+      <label class="check"><input type="checkbox" id="pt"> <span>我是部分工時（每月薪資低於基本工資）<br><span class="hint">勞保可用較低級距投保；健保仍以最低一級（2026 年 29,500 元、2027 年 30,900 元）起算。</span></span></label>
       <label class="check"><input type="checkbox" id="over65"> <span>我已請領勞保老年給付，不再參加勞保<br><span class="hint">只扣健保與勞退自提。</span></span></label>
     </form>
 
@@ -70,24 +79,24 @@
     <div class="grid3">
       <div class="card"><h3>扣款看的是「級距」，不是實際薪水</h3><p>勞健保都依分級表取一個投保金額來算。月薪 40,000 元會落在 40,100 元這一級，所以扣款會比用 40,000 直接乘費率多一點。</p></div>
       <div class="card"><h3>勞保有上限，健保沒那麼快封頂</h3><p>勞保投保薪資最高 45,800 元，月薪再高也一樣扣。健保最高到 313,000 元，勞退提繳最高 150,000 元。</p></div>
-      <div class="card"><h3>自提勞退是合法節稅</h3><p>自提金額可從當年薪資所得中全額減除。月薪 5 萬、自提 6%，一年約少報 3.6 萬元所得，退休時再領回。</p></div>
+      <div class="card"><h3>自提勞退是合法節稅</h3><p>自提金額可從當年薪資所得中全額減除。月薪 5 萬、自提 6%，一年約少報 3.6 萬元所得，退休時再領回。<a href="{{UP}}pension/">算算看能省多少稅</a>。</p></div>
     </div>
   </section>
 
   <section class="info">
-    <h2>試算依據（2026 年）</h2>
+    <h2>試算依據（2026、2027 年）</h2>
     <p class="swipe" aria-hidden="true">← 表格可左右滑動 →</p>
     <div class="tbl">
       <table>
         <thead><tr><th>項目</th><th>費率</th><th>你負擔</th><th>公司負擔</th><th>投保金額範圍</th></tr></thead>
         <tbody>
-          <tr><td>勞保（普通事故＋就業保險）</td><td class="n">11.5% + 1%</td><td>20%</td><td>70%（另 10% 政府）</td><td class="n">29,500 ~ 45,800</td></tr>
-          <tr><td>健保</td><td class="n">5.17%</td><td>30% ×（1＋眷屬）</td><td>60% × 1.56</td><td class="n">29,500 ~ 313,000</td></tr>
+          <tr><td>勞保（普通事故＋就業保險）</td><td class="n">2026：11.5% + 1%<br>2027：12% + 1%</td><td>20%</td><td>70%（另 10% 政府）</td><td class="n">2026：29,500 ~ 45,800<br>2027：30,900 ~ 45,800</td></tr>
+          <tr><td>健保</td><td class="n">5.17%</td><td>30% ×（1＋眷屬）</td><td>60% × 1.56</td><td class="n">2026：29,500 ~ 313,000<br>2027：30,900 ~ 313,000（草案）</td></tr>
           <tr><td>勞退</td><td class="n">—</td><td>自願 0~6%</td><td>至少 6%</td><td class="n">1,500 ~ 150,000</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="hint">公司負擔另有職業災害保險與工資墊償基金，費率依行業不同，本工具不列入。2027 年最低工資調為 30,900 元，分級表公告後會更新。</p>
+    <p class="hint">公司負擔另有職業災害保險與工資墊償基金，費率依行業不同，本工具不列入。2027 年最低工資調為 30,900 元，想看加班費可以用<a href="{{UP}}overtime/">基本工資與加班費試算</a>。</p>
   </section>
 
   <section class="info">

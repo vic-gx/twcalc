@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>勞退自提節稅試算｜twcalc 台灣試算</title>
+<meta name="description" content="勞退自提 6% 能省多少稅？輸入月薪、獎金與申報方式，比較自提 1% 到 6% 每年省下的所得稅。">
+<link rel="canonical" href="https://vic-gx.github.io/twcalc/pension/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="勞退自提節稅試算｜twcalc 台灣試算">
+<meta property="og:description" content="勞退自提 6% 能省多少稅？輸入月薪、獎金與申報方式，比較自提 1% 到 6% 每年省下的所得稅。">
+<meta property="og:url" content="https://vic-gx.github.io/twcalc/pension/">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#1B2B4B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B2B4B'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='monospace'%3Etw%3C/text%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem('twcalc-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "勞退自提節稅試算", "url": "https://vic-gx.github.io/twcalc/pension/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "zh-Hant-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "勞退自提 6% 能省多少稅？輸入月薪、獎金與申報方式，比較自提 1% 到 6% 每年省下的所得稅。"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="主要">
+  <a class="brand" href="../"><b>twcalc</b><span>台灣試算</span></a>
+  <div class="nav-r"><div class="links"><a href="../" class="keep">首頁</a><a href="../freelance/">接案實拿</a><a href="../payroll/">勞健保</a><a href="../overtime/">加班費</a><a href="../pension/" aria-current="page">勞退自提</a><a href="../bonus/">年終獎金</a><a href="../dividend/">股利</a><a href="../rent/">租金</a></div><button class="theme" id="theme" type="button"></button></div>
+</nav>
+  <header class="hero">
+    <div class="eyebrow">上班族・勞退自提</div>
+    <h1><span class="nw">勞退自提，</span><span class="nw">一年能省多少稅？</span></h1>
+    <p class="lede">自提的錢存進<b>你自己的</b>勞退專戶，而且不算當年度薪資所得。輸入月薪，看自提 1% 到 6% 各能省多少<b>所得稅</b>。</p>
+  </header>
+
+  <div class="main">
+    <form class="panel" id="form" autocomplete="off">
+      <div class="field">
+        <div class="label" id="year-l">年度</div>
+        <div class="seg" role="group" aria-labelledby="year-l">
+          <button type="button" id="year-2026" data-year="2026" aria-pressed="true">2026</button>
+          <button type="button" id="year-2027" data-year="2027" aria-pressed="false">2027</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="salary">每月薪資</label>
+        <div class="money"><span>NT$</span><input id="salary" inputmode="numeric" value="60,000" aria-describedby="salary-h"></div>
+        <div class="hint" id="salary-h">用來對照勞退月提繳分級表。</div>
+      </div>
+      <div class="field">
+        <label class="label" for="bonus">全年獎金</label>
+        <div class="money"><span>NT$</span><input id="bonus" inputmode="numeric" value="120,000" aria-describedby="bonus-h"></div>
+        <div class="hint" id="bonus-h">年終、三節、績效獎金合計。自提不含獎金，但會影響你的稅率。</div>
+      </div>
+      <div class="field">
+        <div class="label" id="pct-l">自提比例</div>
+        <div class="seg" role="group" aria-labelledby="pct-l">
+          <button type="button" id="pct-6" data-pct="6" aria-pressed="true">6%</button>
+          <button type="button" id="pct-3" data-pct="3" aria-pressed="false">3%</button>
+          <button type="button" id="pct-1" data-pct="1" aria-pressed="false">1%</button>
+          <button type="button" id="pct-0" data-pct="0" aria-pressed="false">不提</button>
+        </div>
+        <div class="hint">可以在 1% 到 6% 之間選。</div>
+      </div>
+      <div class="field">
+        <div class="label" id="mar-l">申報方式</div>
+        <div class="seg" role="group" aria-labelledby="mar-l">
+          <button type="button" id="mar-0" data-mar="0" aria-pressed="true">單身</button>
+          <button type="button" id="mar-1" data-mar="1" aria-pressed="false">夫妻合併</button>
+        </div>
+        <div class="hint">配偶薪資填在下面，沒有就填 0。</div>
+      </div>
+      <div id="sp-f" hidden>
+      <div class="field">
+        <label class="label" for="spouse">配偶全年薪資</label>
+        <div class="money"><span>NT$</span><input id="spouse" inputmode="numeric" value="600,000" aria-describedby="spouse-h"></div>
+        <div class="hint" id="spouse-h">扣繳憑單上的全年薪資。</div>
+      </div>
+      </div>
+      <div class="field">
+        <label class="label" for="deps">扶養人數</label>
+        <div class="money sm"><input id="deps" inputmode="decimal" value="0" aria-describedby="deps-h"></div>
+        <div class="hint" id="deps-h">以每人 101,000 元免稅額計算，70 歲以上長輩的加成未列入。</div>
+      </div>
+    </form>
+
+    <div class="side">
+      <div class="slip" aria-live="polite">
+        <div class="slip-head"><h2>自提節稅明細</h2><span class="code" id="slip-code"></span></div>
+        <div class="rows">
+          <div class="row"><span class="k">每月自提</span><span class="v" id="o-month"></span><span class="why" id="o-month-why"></span></div>
+          <div class="row"><span class="k">全年存進專戶</span><span class="v" id="o-annual"></span><span class="why" id="o-annual-why"></span></div>
+          <div class="row"><span class="k">不自提時的所得稅</span><span class="v" id="o-before"></span><span class="why" id="o-before-why"></span></div>
+          <div class="row"><span class="k">自提後的所得稅</span><span class="v" id="o-after"></span><span class="why" id="o-after-why"></span></div>
+        </div>
+        <div class="net"><span class="netl"><span class="stamp" id="stamp" aria-hidden="true">試算</span><span class="k">一年省下的稅</span></span><span class="v" id="o-net"></span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" id="copy">複製試算結果</button>
+        <span class="toast" id="toast" role="status"></span>
+      </div>
+      <div class="next" id="next">
+        <span class="tag">下一步</span>
+        <h3>自提有沒有照比例扣？</h3>
+        <p id="next-body">每月照抄薪資單，表格算出應扣的自提、勞保、健保並和實扣比對；全年自提金額也會整理好，方便報稅。</p>
+        <div class="row2"><span class="p">NT$ 190</span><a class="btn" href="https://peterleaf8.gumroad.com/l/tw-payroll-check" target="_blank" rel="noopener">取得核對表</a></div>
+        <span class="free">算一筆免費；要開單、核對、記一整年，用範本。</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="info">
+    <h2>自提 1% 到 6% 比較</h2>
+    <p class="swipe" aria-hidden="true">← 表格可左右滑動 →</p>
+    <div class="tbl"><table>
+      <thead><tr><th>比例</th><th>每月自提</th><th>全年自提</th><th>全年省稅</th></tr></thead>
+      <tbody id="cmp"></tbody></table></div>
+    <p class="hint">以標準扣除額、薪資所得特別扣除額計算，不含列舉扣除、基本生活費差額與其他所得。2026、2027 年度的免稅額、扣除額與課稅級距相同。</p>
+  </section>
+
+  <section class="info">
+    <h2>先看清楚再決定</h2>
+    <div class="grid3">
+      <div class="card"><h3>稅率越高，省越多</h3><p>省下的稅大約是自提金額乘上你的最高稅率。原本就不用繳稅的人，自提沒有節稅效果。</p></div>
+      <div class="card"><h3>60 歲才能領</h3><p>自提的錢原則上要到 60 歲才能請領。近期要用的錢、緊急預備金，不要放進來。</p></div>
+      <div class="card"><h3>領的時候再看稅</h3><p>自提時不計入所得，將來請領時依退職所得規定計稅，有一筆定額免稅。</p></div>
+    </div>
+  </section>
+
+  <section class="info">
+    <h2>常見問題</h2>
+    <div>
+      <details><summary>要怎麼開始自提？</summary><p>向公司人資提出，由公司向勞保局申報，並每月從薪資代扣。</p></details>
+      <details><summary>比例可以改嗎？可以停嗎？</summary><p>可以隨時停止。調整比例一年內以兩次為限，由公司向勞保局申報。</p></details>
+      <details><summary>自提會讓公司少提 6% 嗎？</summary><p>不會。公司至少 6% 是法定義務，和你自己提的是兩筆錢。</p></details>
+    </div>
+  </section>
+
+<footer class="foot">
+  <span>所有試算都在你的瀏覽器裡完成，不會上傳任何數字。結果依 2026 年 12 月的公開規定計算，僅供參考，實際金額以扣繳單位與主管機關認定為準。</span>
+  <span>依據：財政部各類所得扣繳率標準、薪資所得扣繳辦法；衛福部中央健康保險署投保金額分級表與補充保險費規定；勞動部勞保、勞退分級表與最低工資公告。</span>
+</footer>
+</div>
+<script src="../assets/tw.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/pension.js" defer></script>
+</body>
+</html>
